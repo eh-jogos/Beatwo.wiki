@@ -1,4 +1,4 @@
-#Welcome to the 2 Button King Of The Hill Beat'em up wiki!
+# Welcome to the 2 Button King Of The Hill Beat'em up wiki!
 
 I'll try my best to use this space to document my ideas and what I'm learning while developing this game with [Godot](https://godotengine.org/). I'll also use this space sort of a notebook, to write sketches and some trial-and-error documentation on whatever I'm currently working on, so don't expect a lot of organization!
 
