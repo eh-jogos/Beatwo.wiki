@@ -61,8 +61,34 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - triggers short invulnerability on the way out? (exit method?)
     - you're not able to attack on this state, but you're able to counter. (Easier Counter? Recover life if you counter while recovering?)
 
+### Disabled srare
+-enter
+    - stops the player from going to idle, TakingDamage or AttackTarget while countering
+    - once counter animation is off, goes to idle
+    - trigger invulnerability on the way out?
+
 ## CounterStates
+
 ### Idle state
+- enter
+    - deactivates input?
+    - listen to some signal indicating that enemies have gotten in range of attacking and transitions to SenseAttack
+
 ### SenseAttack state
-### ReactionWindow state
+- enter
+    - listens to signals of incoming attacks
+    - when a incomming attack signal is fired, it identifies the source
+    - It starts a timer for the reaction window of the identified attack.
+    - listens to a signal indicating that there's no enemies on range, and goes back to idle
+- input
+    - If the counter button is pressed while there is at least one timer, it transitions to the Counter State.
+    - Pass the quantity of open timers and counter each one? 
+
 ### Counter state
+- enter
+    - signal "counter" animation according to position(s) of attacker(s)
+    - once animation is over, if there's still enemies on range, go to SenseAttack, if not, go to Idle.
+    - fills special bar?
+    - slow downs time?
+    - add special focus effects? zoom effects?
+    - signal AttackStates to go to "disabled"?
