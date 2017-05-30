@@ -9,20 +9,21 @@ Again, I have no formal training in programming, so I might be trying to reinven
 
 So I want to do a beat'em up with only two buttons, "Attack" and "Counter". The player won't move from his position as his objective is to protect that position (And I don't have buttons to include movement). Enemies can come from any direction, and more than 1 simultaneously. 
 
+The player character will need a way to detect enemies in a range around itself, be able to automatically target and lock on on the closest enemy to be able to attack with a simple press of a button. It will also need to be able to sense incoming enemy attacks, warn the player about it, and react to them if a counter is successful. I'll divide this actions between in two lists, the ones relative to attacking, and relative to countering.
+
 When I press the "Attack" button there are several things that have to be sorted out:
 1. Detect the position from where the enemy is coming from.
 2. Turn the player in to face the enemy.
 3. Attack and deal the damage.
+4. It should not work while the player is in the middle of a counter.
 
 When I press the "Counter" button, there are also other things to be sorted out:
 1. If there's no incoming enemy attack, pressing Counter will do nothing.
 2. If there are enemies in range, it must be constantly sensing (listening) to enemy attacks.
 3. Once a enemy attack is detected, it must send a warning to the player.
-4. If the Counter button is pressed during the time frame of this warning, then the Counter is successful.
+4. If the Counter button is pressed during the time frame of this warning, then the Counter is successful. 
 
-The player character will need a way to detect enemies in a range around itself, be able to automatically target and lock on on the closest enemy to be able to attack with a simple press of a button. It will also need to be able to sense incoming enemy attacks, warn the player about it, and react to them if a counter is successful.  
-
-So I though about having two FSMs to deal with this steps. One to focus on Detecting, Locking on Targets and dealing damage, and another focusing on sensing enemy attacks and reacting to them.
+So I though about having three FSMs to deal with this steps. One to focus on Detecting, Locking on Targets and working out when attacking is or isn't available, another focusing on sensing enemy attacks and reacting to them. And a third one to deal with damage, as the player should only take damage during the actions where it's vulnerable, and some actions should make it invulnerable. 
 
 ## AttackStates
 The AttackStates FSM would have only three states: DetectEnemy, AttackTarget and TakingDamage. While no button is pressed the state is on DetectEnemy, and it is constantly monitoring the player range to see if any enemies cross this area, and if more than one enemy is on this area, sort out witch is the closest one. 
@@ -92,3 +93,15 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - slow downs time?
     - add special focus effects? zoom effects?
     - signal AttackStates to go to "disabled"?
+
+##DamageStates
+### Vulnerable
+- enter
+    - setup to listen to attacks taken and take the damage
+    - setup to listen to signals that will transit it to invulnerability
+- takeDamage()
+### Invulnerable
+- enter
+    - deactivates listening for damage
+    - play invulnerable animation
+    - transits to Vulnerable once the animation ends
