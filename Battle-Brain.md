@@ -94,7 +94,7 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - add special focus effects? zoom effects?
     - signal AttackStates to go to "disabled"?
 
-##DamageStates
+## DamageStates
 ### Vulnerable
 - enter
     - setup to listen to attacks taken and take the damage
