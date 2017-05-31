@@ -62,8 +62,8 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - triggers short invulnerability on the way out? (exit method?)
     - you're not able to attack on this state, but you're able to counter. (Easier Counter? Recover life if you counter while recovering?)
 
-### Disabled srare
--enter
+### Disabled state
+- enter
     - stops the player from going to idle, TakingDamage or AttackTarget while countering
     - once counter animation is off, goes to idle
     - trigger invulnerability on the way out?
