@@ -1,13 +1,17 @@
 - [Home](https://github.com/vandalk/2B-King-Of-The-Hill/wiki)
 - Player
     - [BattleBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Battle-Brain)
-        - [AttackMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackMachine)
+        - [SenseMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/SenseMachine)
             - [DetectEnemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DetectEnemy)
+            
+        - [ActionMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/ActionMachine)
+            - Idle
             - [AttackTarget](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackTarget)
+            - Counter
             - Recover
-            - Disabled
-        - [CounterMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/CounterMachine)
         - [DamageMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DamageMachine)
+            - Vulnerable
+            - Invulnerable
 - Enemy
     - [EnemyBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyBrain)
     - [EnemySpawner](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Enemy-Spawner)
