@@ -3,7 +3,7 @@
     - [BattleBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Battle-Brain)
         - [SenseMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/SenseMachine)
             - [DetectEnemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DetectEnemy)
-            - [ChooseTarget]()
+            - [ChooseTarget](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/ChooseTarget)
         - [ActionMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/ActionMachine)
             - [Idle](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Idle)
             - [Attack](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Attack)
