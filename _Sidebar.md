@@ -6,7 +6,7 @@
             - [ChooseTarget]()
         - [ActionMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/ActionMachine)
             - [Idle](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Idle)
-            - [AttackTarget](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackTarget)
+            - [Attack](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Attack)
             - [Counter](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Counter)
             - [TakeDamage](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/TakeDamage)
         - [DamageMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DamageMachine)
