@@ -3,7 +3,7 @@
     - [BattleBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Battle-Brain)
         - [AttackMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackMachine)
             - [DetectEnemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DetectEnemy)
-            - AttackTarget
+            - [AttackTarget](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackTarget)
             - Recover
             - Disabled
         - [CounterMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/CounterMachine)
