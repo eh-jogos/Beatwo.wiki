@@ -25,8 +25,8 @@ When I press the "Counter" button, there are also other things to be sorted out:
 
 So I though about having three FSMs to deal with this steps. One to focus on Detecting, Locking on Targets and working out when attacking is or isn't available, another focusing on sensing enemy attacks and reacting to them. And a third one to deal with damage, as the player should only take damage during the actions where it's vulnerable, and some actions should make it invulnerable. 
 
-## AttackStates
-The AttackStates FSM would have only three states: DetectEnemy, AttackTarget and TakingDamage. While no button is pressed the state is on DetectEnemy, and it is constantly monitoring the player range to see if any enemies cross this area, and if more than one enemy is on this area, sort out witch is the closest one. 
+## AttackMachine
+The AttackMachine FSM would have only three states: DetectEnemy, AttackTarget and TakingDamage. While no button is pressed the state is on DetectEnemy, and it is constantly monitoring the player range to see if any enemies cross this area, and if more than one enemy is on this area, sort out witch is the closest one. 
 
 Once the attack button is pressed, it changes state to "AttackTarget" while locking on the closest enemy and dishing out attacks and damage! But while it's in "AttackTarget" it can't "DetectEnemies" until the player stops attacking or until the enemy either dies or is thrown out of range.
 
@@ -68,7 +68,7 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - once counter animation is off, goes to idle
     - trigger invulnerability on the way out?
 
-## CounterStates
+## CounterMachine
 
 ### Idle state
 - enter
@@ -92,9 +92,9 @@ If it get's attacked during any of these states, it's interrupted and goes to "T
     - fills special bar?
     - slow downs time?
     - add special focus effects? zoom effects?
-    - signal AttackStates to go to "disabled"?
+    - signal AttackMachine to go to "disabled"?
 
-## DamageStates
+## DamageMachine
 ### Vulnerable
 - enter
     - setup to listen to attacks taken and take the damage
