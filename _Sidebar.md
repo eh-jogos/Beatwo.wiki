@@ -5,13 +5,13 @@
             - [DetectEnemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DetectEnemy)
             - [ChooseTarget]()
         - [ActionMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/ActionMachine)
-            - Idle
+            - [Idle](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Idle)
             - [AttackTarget](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/AttackTarget)
-            - Counter
-            - Recover
+            - [Counter](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Counter)
+            - [TakeDamage](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/TakeDamage)
         - [DamageMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DamageMachine)
-            - Vulnerable
-            - Invulnerable
+            - [Vulnerable](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Vulnerable)
+            - [Invulnerable](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Invulnerable)
 - Enemy
     - [EnemyBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyBrain)
     - [EnemySpawner](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Enemy-Spawner)
