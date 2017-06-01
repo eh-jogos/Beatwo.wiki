@@ -1,4 +1,3 @@
-# Battle Brain
 ## Introduction.
 
 I might really be over complicating things here, but it kinds of makes sense to me. I had this idea when I was learning about Finite State Machines on [Razvan's tutorial] (https://razvanc-r.gitlab.io/tutorials/), and trying to adapt it to complex player characters like platformers who can no only walk and jump, but also crouch, push or shoot among other actions, as well as a way to organize code in different chunks, based on their purpose. 
