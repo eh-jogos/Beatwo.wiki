@@ -1,5 +1,5 @@
 - [Home](https://github.com/vandalk/2B-King-Of-The-Hill/wiki)
-- Player
+- [Player](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Player)
     - [BattleBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/BattleBrain)
         - [SenseMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/SenseMachine)
             - [DetectEnemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/DetectEnemy)
