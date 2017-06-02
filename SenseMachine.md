@@ -9,15 +9,17 @@ The SenseMachine doesn't need to take in inputs, only processing. As a FSM, it m
 
 - **Variables**
   - `__state` - represents the current state the machine is on.
+  - `player` - the entity this machine will work on.
+  - `debug` - This particular machine's debugging panel
 - **Mehtods**
   - `tansition_to(state)`
     - updates the `__state` variable to the state provided in the parameters 
     - updates the corresponding debug panel about the state change.
-    - executes the new state's `enter()` method.
+    - executes the new state's `enter(entity)` method.
 - **Godot's Cycle Methods**
   - `_ready()`
     - `set_process(true)`
     - transition to initial state.
-    - executes state's `enter()` function.
+    - executes state's `enter(entity)` function.
   - `_process(delta)`
-    - executes state's `update()` function.
+    - executes state's `update(entity,delta)` function.
