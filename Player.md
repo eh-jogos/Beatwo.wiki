@@ -2,12 +2,13 @@ I'm experimenting with keeping some general variables in the player and creating
 
 I don't know how useful is this as I don't plan on having a second player. If it makes things easier for the BattleBrain and code organization that's good enough, maybe.
 
-- variables
-    - Animator
-    - Radar (EnemyDetection Area2d)
-- animator()
+- **Variables**
+    - `animator`
+    - `radar` (EnemyDetection Area2d)
+- **Methods**
+  - `animator()`
     - get_ function for the animator node, consumed by the FSMs
-- radar()
+  - `radar()`
     - get_ function for the radar node, consumed by the FSMs
 
 ## Tree Structure
