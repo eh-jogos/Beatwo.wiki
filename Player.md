@@ -1,6 +1,8 @@
-I'm experimenting with keeping some general variables in the player and creating methods to be able to get or set them. But I'm avoiding putting any logic in here. The goal is that any Actor that has the same parameters and methods of the player, could receive a BattleBrain and work off the bat?
+I'm experimenting with keeping some general variables in the player and creating methods to be able to get or set them. But I'm avoiding putting any logic in here. 
 
-I don't know how useful is this as I don't plan on having a second player. If it makes things easier for the BattleBrain and code organization that's good enough, maybe.
+The goal is that any Actor that has the same parameters and methods of the player, could receive a BattleBrain and work off the bat?
+
+I don't know how useful this is as I don't plan on having a second player. If it makes things easier for the BattleBrain and code organization that's good enough, maybe.
 
 - **Variables**
     - `animator`
