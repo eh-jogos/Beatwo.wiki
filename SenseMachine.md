@@ -1,5 +1,19 @@
-The SenseMachine main purpose is always the same: evaluate the Battlefield. Id doesn't have to "see" the whole battlefield, but just the area within reach of the player's attacks. If there is any number of enemies within reach, it must constantly determine which one is the closest, and which ones are about to attack.
+## Introduction
+The SenseMachine main purpose is always the same: evaluate the Battlefield. It doesn't have to "see" the whole battlefield, but just the area within reach of the player's attacks. If there is any number of enemies within reach, it must constantly determine which one is the closest, and which ones are about to attack.
 
-It must have two target variables, one for attacks and one for counter. They will be updated according to the states calculations. It also needs to hold a variable to get the player node and pass it along as the entity for the states calculations.
+It will have two states to do this job: DetectEnemy and ChooseTarget. DetectEnemy is the one that will search for enemies in the range. Once it finds at least one enemy, it changes to the targeting state.
 
-The SenseMachine doesn't need to take in inputs, only processing. As a FSM, it must have a method for transitioning between states.
+## Execution
+The SenseMachine doesn't need to take in inputs, only processing. As a FSM, it must have a method for transitioning between states. 
+
+- **Variables**
+  - __state - represents the current state the machine is on.
+- **Mehtods**
+  - tansition_to(state) - takes in a state and transitions to it, while updating the corresponding debug panel about the state change.
+- **Godot's Cycle Methods**
+  - _ready()
+    - set_process(true).
+    - transition to initial state.
+    - executes state's enter function.
+  - _process(delta)
+    - executes state's update function.
