@@ -1,6 +1,6 @@
 ## Introduction.
 
-I might really be over complicating things here, but it kinds of makes sense to me. I had this idea when I was learning about Finite State Machines on [Razvan's tutorial] (https://razvanc-r.gitlab.io/tutorials/), and trying to adapt it to complex player characters like platformers who not only can walk and jump, but also crouch, push or shoot among other actions, as well as a way to organize code in different chunks, based on their purpose. 
+I might really be over complicating things here, but it kinds of makes sense to me. I had this idea when I was learning about Finite State Machines on [Razvan's tutorial](https://razvanc-r.gitlab.io/tutorials/), and trying to adapt it to complex player characters like platformers who not only can walk and jump, but also crouch, push or shoot among other actions, as well as a way to organize code in different chunks, based on their purpose. 
 
 So I though about a "Brain" Node, which would have different FSMs under it, each FSM focusing on one aspect of decision making necessary for this Brain, and then the "Brain" would be responsible for integrating the results of the FSMs calculations or decisions, and execute on it.
 
