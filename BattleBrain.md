@@ -28,9 +28,9 @@ When I press the "Counter" button, there are also other things to be sorted out:
 
 So How should I divide this actions among FSMs? Initially I thought about having two FSMs, one for Attacking and one for Countering. Then, while I was working out which states would go on which FSMs I though the player shouldn't be vulnerable on every state, I though it should be invulnerable when countering and when recovering from taking damage, but instead of coding whether the player is vulnerable or not on each state, I though of adding a third FSM to deal with damage and vulnerability/invulnerability.
 
-But as I progressed on evaluating this Machines, I also hit on other problems, like: the player shouldn't be able to attack in the middle of a counter, but these states are on different machines, so I'd have to make this machines talk. Also, each machine had it's own states do "sense" the enemies.
+But as I progressed on evaluating this Machines, I also hit on other problems, like: the player shouldn't be able to attack in the middle of a counter, but these states are on different machines, so I'd have to make these machine communicate with each other. Also, each machine had it's own states to "sense" the enemies, each in a peculiar way.
 
-Then maybe I'm putting things together that shouldn't be. Maybe instead of a AttackMachine, CounterMachine and DamageMachine, I should have a Machine responsible for sensing and targeting enemies, one for dealing with actions (attack, counter, idle recover), and keep the one to deal with damage.
+Maybe I was putting things together they shouldn't be. Maybe instead of a AttackMachine, CounterMachine and DamageMachine, I should have a Machine responsible for Sensing and targeting enemies, one for dealing with Actions (attack, counter, idle recover), and keep the one to deal with damage.
 
 But the old way also brought some interesting ideas. With the organization between Attack and Counter Machines, I couldn't change targets while attacking, I could only counter. I think that might be an interesting bit of gameplay, as in the player might have to stop attacking to be able to change targets and hit a more important enemy. I could also block the player from attacking when he is taking a beating, but still be able to counter. It would be interesting to maintain these ideas on the new model.
 
@@ -38,7 +38,24 @@ But the old way also brought some interesting ideas. With the organization betwe
 
 The BattleBrain will ask the SenseMachine what's the target and pass this target to the ActionMachine. The ActionMachine will update it's current target, unless the active state is AttackTarget in which case it will do nothing, and deal with the input to decide what is the current action.
 
-Any signals of damage the player receives will go through the Battle Brain, which will delegate it to de DamageMachine.
+Any signals of damage the player receives will directly to the DamageMachine. But in the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the BattleBrain's alley.
+
+- variables
+    - attack_target
+    - counter_target
+    - SenseMachine
+    - AttackMachine
+- get_targets()
+    - updates each target var by consulting the Sensemachine
+- set_targets(attack_target, counter_target)
+    - updates each target on the AttackMachine via a set_ function 
+- ready()
+    - activate process
+- process(delta)
+    - get_targets()
+    - a method to pass these targets to the ActionMachine
+
+## Child FSMs
 
 The treeview for the childs of the BatlleBrain will look like this:
 
