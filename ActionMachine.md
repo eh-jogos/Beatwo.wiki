@@ -3,7 +3,9 @@ The ActionMachine, as it name says, will handle Battle Actions. These can actual
 
 It's states are mostly self-explanatory and will be the following: ***Idle***, ***Attack***, ***Counter***, ***TakeDamage***.
 
-As for their relationship, here is a diagram: ![ActionMachine Finite State machine Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ActionMachine.png)
+As for their relationship, here is a diagram: 
+
+![ActionMachine Finite State machine Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ActionMachine.png)
 
 
 ## Execution
