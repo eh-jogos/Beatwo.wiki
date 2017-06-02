@@ -40,17 +40,17 @@ The BattleBrain will ask the SenseMachine what's the target and pass this target
 
 Any signals of damage the player receives will directly to the DamageMachine. But in the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the BattleBrain's alley.
 
-- ** Variables **
+- **Variables**
     - attack_target
     - counter_target
     - SenseMachine
     - AttackMachine
-- ** Methods **
+- **Methods**
   - get_targets()
       - updates each target var by consulting the Sensemachine
   - set_targets(attack_target, counter_target)
       - updates each target on the AttackMachine via a set_ function 
-- ** Godot's Cycle Methods **
+- **Godot's Cycle Methods**
   - ready()
       - activate process
   - process(delta)
