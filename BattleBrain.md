@@ -36,26 +36,22 @@ But the old way also brought some interesting ideas. With the organization betwe
 
 ## Execution
 
-The BattleBrain will ask the SenseMachine what's the target and pass this target to the ActionMachine. The ActionMachine will update it's current target, unless the active state is AttackTarget in which case it will do nothing, and deal with the input to decide what is the current action.
+The BattleBrain will provide get_ and set_ methods so the SenseMachine can update the targets and the ActionMachine can consume them. The ActionMachine will update it's current target, unless the active state is AttackTarget in which case it will do nothing, and deal with the input to decide what is the current action.
 
-Any signals of damage the player receives will directly to the DamageMachine. But in the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the BattleBrain's alley.
+Any signals of damage the player receives will go directly to the DamageMachine. But in the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the BattleBrain's alley.
+
+So far, the main function of the BattleBrain itself is to hold or provide access for the machines to the status of the battle. 
 
 - **Variables**
-    - attack_target
-    - counter_target
-    - SenseMachine
-    - AttackMachine
+    - `attack_target`
+    - `counter_target`
 - **Methods**
-  - get_targets()
-      - updates each target var by consulting the Sensemachine
-  - set_targets(attack_target, counter_target)
-      - updates each target on the AttackMachine via a set_ function 
+  - `get_attack_target()`
+  - `set_attack_target(Node)`
+  - `get_counter_target()`
+  - `set_counter_target(Node)`
 - **Godot's Cycle Methods**
-  - ready()
-      - activate process
-  - process(delta)
-      - get_targets()
-      - a method to pass these targets to the ActionMachine
+  - `ready()`
 
 ## Child FSMs
 
