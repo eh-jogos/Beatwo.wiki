@@ -6,6 +6,8 @@ My plan so far is to make the player invulnerable for some moments right after i
 
 It only needs two states: ***Vulnerable*** and ***Invulnerable***. Their relationship is pretty straightforward as well: 
 
+![DamageMachine FSM Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ProgrammingDiagrams/DamageMachine.png)
+
 ## Ideas
 - make the invulnerable time for countering really small
 - make the invulnerable time after taking a beating more generous
