@@ -5,7 +5,7 @@ It's states are mostly self-explanatory and will be the following: ***Idle***, *
 
 As for their relationship, here is a diagram: 
 
-![ActionMachine Finite State machine Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ActionMachine.png)
+![ActionMachine Finite State machine Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ProgrammingDiagrams/ActionMachine.png)
 
 
 ## Execution
