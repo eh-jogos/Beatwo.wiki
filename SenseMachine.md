@@ -4,6 +4,8 @@ The SenseMachine main purpose is always the same: evaluate the Battlefield. It d
 
 It will have two states to do this job: ***DetectEnemy*** and ***ChooseTarget***. DetectEnemy is the one that will search for enemies in the range. Once it finds at least one enemy, it changes to the targeting state.
 
+![SenseMachine FSM Diagram](https://github.com/vandalk/2B-King-Of-The-Hill/blob/master/ProgrammingDiagrams/SenseMachine.png)
+
 ## Execution
 The SenseMachine doesn't need to take in inputs, only processing. As a FSM, it must have a method for transitioning between states. 
 
