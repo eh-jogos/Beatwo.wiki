@@ -6,13 +6,15 @@ The State needs to be able to communicate with the Detection Area that is also t
 
 - **Variables**
   - `__parent`
-  - `__battle_brain`
+  - `battle_brain`
+  - `radar`
 - **Custom Methods**
 - **State's Standard Methods**
   - `enter(entity)`
     - signal animation to idle
+    - updates radar to get the enemy detection area from the entity
+
   - `update(entity, delta)`
-    - gets the enemy detection area from the `entity`
     - if there are any enemies in the area
       - go to ***DetectEnemy***
     - else
