@@ -11,8 +11,9 @@ It will listen to input for attack or counter, and to signals in case of taking 
   - `counter_target`
 - **Custom Methods**
   - `take_damage(damage)`
-    - disconnect take_damage signal 
-    - transitions to ***TakeDamage*** state
+    - if `battle_brain.get_vulnerability()`
+      - disconnect take_damage signal 
+      - transitions to ***TakeDamage*** state
 - **State's Standard Methods**
   - `enter(entity)`
     - `get_` both attack and counter targets from `battle_brain`
