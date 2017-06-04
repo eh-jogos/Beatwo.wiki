@@ -17,12 +17,13 @@ It should listen to signals for taking damage, and have a variable indicating wh
 - **Variables**
   - `__parent`
   - `battle_brain`
-  - `target`
+  - `__target`
   - `counter_target`
   - `next_action` - initial value "Idle"
   - `damage` export ?
 - **Custom Methods**
   - `hit_target(target)`
+    - called at some point during attack animation
     - execute a `take_damage` method inside target, passing `damage` variable as a parameter
   - `change_state(state)`
     - `exit()`
