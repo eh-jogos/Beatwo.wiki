@@ -2,7 +2,7 @@
 This is the second highest action from the ActionMachine. It can interrupt every action besides countering and recover. It must process the damage taken.
 
 ## Execution
-It will receive the amount of damage taken from the enemy attack, process that damage, and play the "taking a hit" animation. If the player takes another hit before this animation is over, it should re-enter this state. If it gets to the end of it without taking another hit, it should go to the ***Recover*** state.
+It will receive the amount of damage taken from the enemy attack, process that damage, and play the "taking a hit" animation. If the player takes another hit before this animation is over, it should re-enter this state. If it gets to the end of it without taking another hit, it should trigger invulnerability, play the recover animation and go to ***Idle***.
 
 As it's able to counter, it must keep track of the `counter_target`
 
@@ -14,7 +14,12 @@ As it's able to counter, it must keep track of the `counter_target`
   - `recover()`
     - get's called every time the take_damage animation ends
     - `exit()`
-    - go to ***Recover*** state
+    - `battle_brain.set_vulnerability(false)`
+    - play recovery animation
+    - play invulnerability animation
+  - `back_to_idle()`
+    - get's called once "recovery" animation ends
+    - go to ***Idle***
   - `combo_damage()`
     - re-enter ***TakeDamage*** state
 - **State's Standard Methods**
