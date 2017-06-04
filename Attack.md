@@ -26,8 +26,9 @@ It should listen to signals for taking damage, and have a variable indicating wh
     - called at some point during attack animation
     - execute a `take_damage` method inside target, passing `damage` variable as a parameter
   - `take_damage(damage)`
-    - `exit()`
-    - transitions to ***TakeDamage*** state
+    - if `battle_brain.get_vulnerability()`
+      - `exit()`
+      - transitions to ***TakeDamage*** state
   - `change_state(state)`
     - `exit()`
     - transitions to "state" (either ***Attack***, ***Counter*** or ***Idle***)
