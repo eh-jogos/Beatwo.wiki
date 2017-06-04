@@ -46,7 +46,6 @@ The player is a scene of it's own, and so it's kinematic body node is the root o
       - Attack (Node)
       - TakeDamage (Node)
       - Counter (Node)
-      - Recover (Node)
   - EnemyDetection (Area2d)
     - EnemyDetetcitonArea (CollisionShape2d)
   - Sprite (AnimatedSprite)
