@@ -25,9 +25,12 @@ It should listen to signals for taking damage, and have a variable indicating wh
   - `hit_target(target)`
     - called at some point during attack animation
     - execute a `take_damage` method inside target, passing `damage` variable as a parameter
+  - `take_damage(damage)`
+    - `exit()`
+    - transitions to ***TakeDamage*** state
   - `change_state(state)`
     - `exit()`
-    - transitions to "state" (either ***Attack***, ***Counter***, ***Idle*** or ***TakeDamage***
+    - transitions to "state" (either ***Attack***, ***Counter*** or ***Idle***)
   - `choose_action()`
     - get's executed at the end of every attack animation
     - if `next_action` is "Idle"
@@ -39,9 +42,10 @@ It should listen to signals for taking damage, and have a variable indicating wh
     - update internal `target` variable
     - signal animation to attack sending target
     - if there is not yet a connection:
-      - connect a take_damage signal from the player to the `change_state()` custom function.
+      - connect a take_damage signal from the player to the `take_damage()` custom function.
   - `input(entity, event)`
-    - if event id attack, change `next_action` variable to "Attack"
+    - if event is attack: 
+      - change `next_action` variable to "Attack"
     - if event is counter AND conter_target is not `Null`:
       - `change_state("Counter")`
   - `update(entity, delta)`
