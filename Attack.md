@@ -47,7 +47,6 @@ It should listen to signals for taking damage, and have a variable indicating wh
   - `update(entity, delta)`
     - `get_` counter targets from `battle_brain`
   - `exit()`
-  - `take_damage()`
     - disconnect take_damage signal 
     - resets internal `target` variable
     - reset `next_action` variable
