@@ -1,18 +1,52 @@
 ## Introduction
+Pretty straightforward as well, this state will be responsible for attacking and making combos. It will also shut down `attack_target` updating, making the player character completely locked on the current target. Either the attack must be stopped by the player, the targeted enemy die or be thrown out of the enemy detection area for the player character to be able to "see" the battlefield again and choose the next target.
 
+The exception to this is countering, as the player's character "sixth-sense" or "battle-sense" will warn it about incoming attacks, and give it a chance to zone out of the attack state.
+
+It should also handle damage to the enemy that is being hit.
+
+## Ideas
+- Tell if the attack is the first one, or part of a combo
+- handle different attack "weights" like light, medium or heavy
+- handle damage per animation, or per category of attack?
+- modify damage according to player stats?
 
 ## Execution
-
+It should listen to signals for taking damage, and have a variable indicating whether by the end of the attack animation the state should go back to ***Idle*** or re-enter ***Attack*** depending on if the attack button was pressed or not. It should also listen for counter input and keep updating the `counter_target` variable.
 
 - **Variables**
+  - `__parent`
+  - `battle_brain`
+  - `target`
+  - `counter_target`
+  - `next_action` - initial value "Idle"
+  - `damage` export ?
 - **Custom Methods**
+  - `hit_target(target)`
+    - execute a `take_damage` method inside target, passing `damage` variable as a parameter
+  - `change_state(state)`
+    - `exit()`
+    - transitions to "state" (either ***Attack***, ***Counter***, ***Idle*** or ***TakeDamage***
+  - `choose_action()`
+    - get's executed at the end of every attack animation
+    - if `next_action` is "Idle"
+      - `change_state("Idle")`
+    - if `next_action` is "Attack"
+      - `change_state("Attack")`
 - **State's Standard Methods**
-  - `enter(entity)`
-    - signal animation to attack
-    - if no target, punch air
-    - if target, send damage to it?
+  - `enter(entity, target)`
+    - update internal `target` variable
+    - signal animation to attack sending target
+    - if there is not yet a connection:
+      - connect a take_damage signal from the player to the `change_state()` custom function.
   - `input(entity, event)`
-    - if no button pressed, goes back to DetectEnemy
-    - if Attack Button Pressed, keep on combo.
-    - An IDEA: have a variable indicating the next state. By default it's "DetectEnemy" but if Attack is pressed it becomes "AttackTarget". Every attack animation must have a callback to the state transitioning method, with this variable as argument, so if you change the variable, you can easily control the state being called.
-  - `update(entity, delta)` 
+    - if event id attack, change `next_action` variable to "Attack"
+    - if event is counter AND conter_target is not `Null`:
+      - `change_state("Counter")`
+  - `update(entity, delta)`
+    - `get_` counter targets from `battle_brain`
+  - `exit()`
+  - `take_damage()`
+    - disconnect take_damage signal 
+    - resets internal `target` variable
+    - reset `next_action` variable
