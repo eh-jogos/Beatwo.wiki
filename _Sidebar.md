@@ -9,7 +9,6 @@
             - [Attack](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Attack)
             - [Counter](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Counter)
             - [TakeDamage](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/TakeDamage)
-            - [Recover](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Recover)
 - Enemy
     - [EnemyBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyBrain)
     - [EnemySpawner](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Enemy-Spawner)
