@@ -11,6 +11,7 @@ It will listen to input for attack or counter, and to signals in case of taking 
   - `counter_target`
 - **Custom Methods**
   - `take_damage()`
+    - disconnect take_damage signal 
     - transitions to ***TakeDamage*** state
 - **State's Standard Methods**
   - `enter(entity)`
