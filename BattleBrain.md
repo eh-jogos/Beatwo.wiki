@@ -30,7 +30,7 @@ So How should I divide this actions among FSMs? Initially I thought about having
 
 But as I progressed on evaluating this Machines, I also hit on other problems, like: the player shouldn't be able to attack in the middle of a counter, but these states are on different machines, so I'd have to make these machine communicate with each other. Also, each machine had it's own states to "sense" the enemies, each in a peculiar way.
 
-Maybe I was putting things together they shouldn't be. Maybe instead of a AttackMachine, CounterMachine and DamageMachine, I should have a Machine responsible for Sensing and targeting enemies, one for dealing with Actions (attack, counter...), and wouldn't need the DamageMachine anymore, as all actions where on only one FSM, making it easier to handle vulnerability by working on the conditions that should trigger a state change to the "TakingDamage" state.
+Maybe I was putting things together they shouldn't be. Maybe instead of a AttackMachine, CounterMachine and DamageMachine, I should have a Machine responsible for Sensing and targeting enemies, one for dealing with Actions (attack, counter...), and wouldn't need the DamageMachine anymore, as all actions where on only one FSM, making it easier to handle vulnerability by working on the conditions that should trigger a state change to the "TakingDamage" state and having a variable on the Battle Brain to say if the player is currently vulnerable or not.
 
 But the old way also brought some interesting ideas. With the organization between Attack and Counter Machines, I couldn't change targets while attacking, I could only counter. I think that might be an interesting bit of gameplay, as in the player might have to stop attacking to be able to change targets and hit a more important enemy. I could also block the player from attacking when he is taking a beating, but still be able to counter. It would be interesting to maintain these ideas on the new model.
 
@@ -45,11 +45,14 @@ So far, the main function of the BattleBrain itself is to hold or provide access
 - **Variables**
     - `attack_target`
     - `counter_target`
+    - `vulnerable` intial value is `true`
 - **Methods**
   - `get_attack_target()`
   - `set_attack_target(Node)`
   - `get_counter_target()`
   - `set_counter_target(Node)`
+  - `get_vulnerability()`
+  - `set_vulnerability(status)`
 - **Godot's Cycle Methods**
   - `ready()`
 
@@ -65,4 +68,3 @@ The treeview for the childs of the BatlleBrain will look like this:
     * AttackTarget
     * CounterTarget
     * TakingDamage
-    * Recover
