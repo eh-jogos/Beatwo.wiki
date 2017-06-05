@@ -21,6 +21,7 @@ I'm planning have a State Machine for the AI's behavior, and one for animation. 
 - Attack
 - TakeDamage
 - ThrownOut
+- Recover (Get up??)
 
 ## Execution
 
@@ -33,5 +34,14 @@ I'm planning have a State Machine for the AI's behavior, and one for animation. 
 ## Child FSMs
 - **ActionMachine**
   - Disabled
-  - 
+  - Seek
+  - Battle
+  - TakeDamage
 - **AnimationMachine**
+  - Spawn
+  - Chase
+  - Idle
+  - Attack
+  - TakeDamage
+  - ThrownOut
+  - Recover (Get up??)
