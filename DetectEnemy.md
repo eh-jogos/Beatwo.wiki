@@ -11,7 +11,6 @@ The State needs to be able to communicate with the Detection Area that is also t
 - **Custom Methods**
 - **State's Standard Methods**
   - `enter(entity)`
-    - signal animation to idle
     - updates radar to get the enemy detection area from the entity
 
   - `update(entity, delta)`
