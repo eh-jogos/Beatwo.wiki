@@ -26,11 +26,11 @@ So far I only found useful to have the following variables and signals:
     - get_ function for the animator node, consumed by the FSMs
   - `radar()`
     - get_ function for the radar node, consumed by the FSMs
-  - `internal_damage(dmg)'
+  - `internal_damage(dmg)`
+    - will be executed by the enemy entity, when it hits the player
     - take dmg parameter and send down emiting the `internal_damage` signal
 - **Godot's Cycle Functions **
   - `_ready()`
-    - create internal_damage signal
 
 
 ## Tree Structure
@@ -56,8 +56,5 @@ The player is a scene of it's own, and so it's kinematic body node is the root o
       - Panel (Panel)
       - DebugText (Label)
     - ActionMachine (Label)
-      - Panel (Panel)
-      - DebugText (Label)
-    - DamageMachine (Label)
       - Panel (Panel)
       - DebugText (Label)
