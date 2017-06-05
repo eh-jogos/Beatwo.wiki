@@ -17,7 +17,8 @@ It should listen to signals for taking damage, and have a variable indicating wh
 - **Variables**
   - `__parent`
   - `battle_brain`
-  - `__target`
+  - `radar`
+  - `target`
   - `counter_target`
   - `next_action` - initial value "Idle"
   - `damage` export ?
@@ -40,7 +41,10 @@ It should listen to signals for taking damage, and have a variable indicating wh
       - `change_state("Attack")`
 - **State's Standard Methods**
   - `enter(entity, target)`
-    - update internal `target` variable
+    - get enemies from `radar`
+    - loop though enemies
+      - if any of the enemies is equal to target
+        - update internal `target` variable
     - signal animation to attack sending target
     - if there is not yet a connection:
       - connect a take_damage signal from the player to the `take_damage()` custom function.
