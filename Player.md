@@ -3,7 +3,7 @@ I'm experimenting with keeping some general variables in the player and creating
 
 The goal is that any Actor that has the same parameters and methods of the player, could receive a BattleBrain and work off the bat?
 
-I don't know how useful this is as I don't plan on having a second player. If it makes things easier for the BattleBrain and code organization that's good enough, maybe.
+I don't know how useful this is as I don't plan on having a second player. If it makes things easier for the BattleBrain and code organization that's good enough for me, maybe.
 
 I think some signals should also be centralized on the player, either as the receiving end of external signals as well as the emitter from internal signals, so that any connection is easier to track.
 
