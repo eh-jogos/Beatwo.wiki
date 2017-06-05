@@ -29,7 +29,7 @@ So far I only found useful to have the following variables and signals:
   - `internal_damage(dmg)`
     - will be executed by the enemy entity, when it hits the player
     - take dmg parameter and send down emiting the `internal_damage` signal
-- **Godot's Cycle Functions **
+- **Godot's Cycle Functions**
   - `_ready()`
 
 
