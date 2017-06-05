@@ -21,11 +21,14 @@ So far I only found useful to have the following variables and signals:
 - **Variables**
     - `animator`
     - `radar` (EnemyDetection Area2d)
+    - `health` export
 - **Methods**
   - `animator()`
     - get_ function for the animator node, consumed by the FSMs
   - `radar()`
     - get_ function for the radar node, consumed by the FSMs
+  - `get_health()`
+  - `set_health(hp)`
   - `internal_damage(dmg)`
     - will be executed by the enemy entity, when it hits the player
     - take dmg parameter and send down emiting the `internal_damage` signal
