@@ -41,6 +41,7 @@ It should listen to signals for taking damage, and have a variable indicating wh
       - `change_state("Attack")`
 - **State's Standard Methods**
   - `enter(entity, target)`
+    - set BattleBrain's focused to true
     - get enemies from `radar`
     - loop though enemies
       - if any of the enemies is equal to target
@@ -57,5 +58,6 @@ It should listen to signals for taking damage, and have a variable indicating wh
     - `get_` counter targets from `battle_brain`
   - `exit()`
     - disconnect take_damage signal 
+    - set BattleBrain's focused to false
     - resets internal `target` variable
     - reset `next_action` variable
