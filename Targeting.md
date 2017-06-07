@@ -1,0 +1,4 @@
+- the idea is to have a AnimationPlayer node, external to enemy and player, to control target animation
+- first idea is to have it in the YSort node, together with the player and where enemies are spawned
+- player emits a signal every time an attack target is set
+- AnimationPlayer receives the signal, changes the path on the animation, and plays it?
