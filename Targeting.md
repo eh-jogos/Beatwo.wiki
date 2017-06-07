@@ -1,4 +1,7 @@
-- the idea is to have a AnimationPlayer node, external to enemy and player, to control target animation
-- first idea is to have it in the YSort node, together with the player and where enemies are spawned
-- player emits a signal every time an attack target is set
-- AnimationPlayer receives the signal, changes the path on the animation, and plays it?
+- Have a "TargetAnimator" inside the enemy
+- Use it to create a target animation using the "Modulate" property of the sprite.
+- create a method to start the target animation and another one to stop it
+- modify the `set_attack_target()` method so that:
+  - stop the target animation on the current target
+  - update target value
+  - start the target animation on the new target
