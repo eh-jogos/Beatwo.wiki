@@ -1,5 +1,5 @@
 ## Introduction.
-The EnemyBrain will be the first time I'll ever try to code an AI. I've read some tutorials about it, some articles, but never tried it before.
+The *EnemyBrain* will be the first time I'll ever try to code an AI. I've read some tutorials about it, some articles, but never tried it before.
 
 I'm planning have a State Machine for the AI's behavior, and one for animation. I think it's useful to separate them as there should be more behaviors than animations, but if they turn out having similar states, and similar relationships between the states, I'll think about merging them.
 
@@ -24,12 +24,17 @@ I'm planning have a State Machine for the AI's behavior, and one for animation. 
 - Recover (Get up??)
 
 ## Execution
+As with the *BattleBrain* on the player, the *EnemyBrain*'s main purpose will be to store variables related to Battle status and that are relevant for the AI's decision making.
 
+The *EnemyBrain* must know the player's position to be able to track it, so that is probably the most important information it must have.
 
 - **Variables**
+  - `__player`
+  - `__player_pos`
 - **Methods**
+  - `get_player()`
+  - `get_player_pos()`
 - **Godot's Cycle Methods**
-
 
 ## Child FSMs
 - **ActionMachine**
