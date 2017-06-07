@@ -50,6 +50,7 @@ So far, the main function of the *BattleBrain* itself is to hold or provide acce
 - **Methods**
   - `get_attack_target()`
   - `set_attack_target(Node)`
+    - only update target `if focused == false`
   - `get_counter_target()`
   - `set_counter_target(Node)`
   - `get_vulnerability()`
