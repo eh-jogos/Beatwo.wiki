@@ -8,7 +8,7 @@ Usually the Brain will deal with processing, while the Machines will deal with t
 
 Again, I have no formal training in programming, so I might be trying to reinvent the wheel here, or just over complicating something that has a simpler solution. It has been working for me and helping me learn, but if you have any suggestions or links where I can learn how to solve this in a simpler or more effective way, please do get in contact! I'm always open to learning!
 
-## The logic behind the Battle Brain.
+## The logic behind the *BattleBrain*.
 
 So I want to do a beat'em up with only two buttons, "Attack" and "Counter". The player won't move from his position as his objective is to protect that position (And I don't have buttons to include movement). Enemies can come from any direction, and more than 1 simultaneously. 
 
@@ -30,17 +30,17 @@ So How should I divide this actions among FSMs? Initially I thought about having
 
 But as I progressed on evaluating this Machines, I also hit on other problems, like: the player shouldn't be able to attack in the middle of a counter, but these states are on different machines, so I'd have to make these machine communicate with each other. Also, each machine had it's own states to "sense" the enemies, each in a peculiar way.
 
-Maybe I was putting things together they shouldn't be. Maybe instead of a AttackMachine, CounterMachine and DamageMachine, I should have a Machine responsible for Sensing and targeting enemies, one for dealing with Actions (attack, counter...), and wouldn't need the DamageMachine anymore, as all actions where on only one FSM, making it easier to handle vulnerability by working on the conditions that should trigger a state change to the "TakingDamage" state and having a variable on the Battle Brain to say if the player is currently vulnerable or not.
+Maybe I was putting things together they shouldn't be. Maybe instead of a ***AttackMachine***, ***CounterMachine*** and ***DamageMachine***, I should have a Machine responsible for *Sensing* and targeting enemies, one for dealing with *Actions* (attack, counter...), and wouldn't need the ***DamageMachine*** anymore, as all actions where on only one FSM, making it easier to handle vulnerability by working on the conditions that should trigger a state change to the "TakingDamage" state and having a variable on the *BattleBrain* to say if the player is currently vulnerable or not.
 
 But the old way also brought some interesting ideas. With the organization between Attack and Counter Machines, I couldn't change targets while attacking, I could only counter. I think that might be an interesting bit of gameplay, as in the player might have to stop attacking to be able to change targets and hit a more important enemy. I could also block the player from attacking when he is taking a beating, but still be able to counter. It would be interesting to maintain these ideas on the new model.
 
 ## Execution
 
-The BattleBrain will provide get_ and set_ methods so the SenseMachine can update the targets and the ActionMachine can consume them. The ActionMachine will update it's current target, unless the active state is AttackTarget in which case it will do nothing, and deal with the input to decide what is the current action.
+The *BattleBrain* will provide `get_` and `set_` methods so the ***SenseMachine*** can update the targets and the ***ActionMachine*** can consume them. The ***ActionMachine*** will update it's current target, unless the active state is AttackTarget in which case it will do nothing, and deal with the input to decide what is the current action.
 
-Any signals of damage the player receives will go directly to the DamageMachine. But in the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the BattleBrain's alley.
+In the future it might be cool if the battle brain can monitor the status of the player and modify some things based on the  situation? Like increasing the rate the special bar fills up if health is low. That is something I'd like to do regardless of any of the Machines States, and it's something related to Battle Conditions, so it seems right up to the *BattleBrain's* alley.
 
-So far, the main function of the BattleBrain itself is to hold or provide access for the machines to the status of the battle. 
+So far, the main function of the *BattleBrain* itself is to hold or provide access for the machines to the status of the battle. 
 
 - **Variables**
     - `attack_target`
