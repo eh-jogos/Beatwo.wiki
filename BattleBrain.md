@@ -43,9 +43,10 @@ In the future it might be cool if the battle brain can monitor the status of the
 So far, the main function of the *BattleBrain* itself is to hold or provide access for the machines to the status of the battle. 
 
 - **Variables**
-    - `attack_target`
-    - `counter_target`
-    - `vulnerable` intial value is `true`
+  - `attack_target`
+  - `counter_target`
+  - `vulnerable` intial value is `true`
+  - `focused` initial value is `false`
 - **Methods**
   - `get_attack_target()`
   - `set_attack_target(Node)`
