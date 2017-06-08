@@ -17,5 +17,5 @@
       - [Battle](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionBattle)
       - [TakeDamage](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionTakeDamage)
   - [EnemySpawner](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Enemy-Spawner)
-  - [Targeting]
+  - [Targeting](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Targeting)
 - [HUD](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/HUD)
