@@ -11,7 +11,7 @@
       - [TakeDamage](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/TakeDamage)
 - [Enemy](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/Enemy)
   - [EnemyBrain](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyBrain)
-    - [ActionMachine])(https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionMachine)
+    - [ActionMachine](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionMachine)
       - [Disabled](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionDisabled)
       - [Seek](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionSeek)
       - [Battle](https://github.com/vandalk/2B-King-Of-The-Hill/wiki/EnemyActionBattle)
