@@ -12,6 +12,9 @@ I'm planning have a State Machine for the AI's behavior, and one for animation. 
   - should I create one inside the enemy, which only listen's to the player?
   - should I use raycasting? Do i even need to?
   - attacking should be a method of the battle state or another state itself? 
+- how should I deal with collisions?
+  - Is it important to check collisions among enemies while they are walking?
+  - while they are being thrown? 
 - ***TakeDamage***
 
 ## Enemy Animation
