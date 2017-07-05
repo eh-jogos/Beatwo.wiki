@@ -17,4 +17,15 @@ What kind of parameters should the enemy have? Here goes some basic ideas:
 
 ## Execution
 
+- **Variables**
+    - `health` export
+- **Methods**
+  - `set_health(hp)`
+  - `internal_damage(dmg)`
+    - will be executed by the player entity, when it hits an enemy
+    - take dmg parameter and send down emiting the `internal_damage` signal
+- **Godot's Cycle Functions**
+  - `_ready()`
+
+
 ## Tree Structure
