@@ -1,7 +1,7 @@
 ## Introduction.
 The *EnemyBrain* will be the first time I'll ever try to code an AI. I've read some tutorials about it, some articles, but never tried it before.
 
-I'm planning have a State Machine for the AI's behavior, and one for animation. I think it's useful to separate them as there should be more behaviors than animations, but if they turn out having similar states, and similar relationships between the states, I'll think about merging them.
+I'm planning to have a State Machine for the AI's behavior, and one for animation, but if they turn out having similar states, and similar relationships between the states, I'll think about merging them.
 
 ## Enemy Behavior
 - while spawning, it should have no behavior, except for it's animation.
