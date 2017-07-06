@@ -13,3 +13,22 @@ After I have at least a functional version of combat, and it's at least a bit fu
 
 Later, when I start implementing the animations, I'll worry about balancing the combat.
 
+## Execution
+As this will be an AI State Machine, it will not take any direct inputs. It will be mostly responsible for delegating and transitioning states.
+
+- **Variables**
+  - `__state` - represents the current state the machine is on.
+  - `actor` - the entity this machine will work on.
+  - `debug` - This particular machine's debugging panel
+- **Mehtods**
+  - `tansition_to(state)`
+    - updates the `__state` variable to the state provided in the parameters 
+    - updates the corresponding debug panel about the state change.
+    - executes the new state's `enter(entity)` method.
+- **Godot's Cycle Methods**
+  - `_ready()`
+    - `set_process(true)`
+    - transition to initial state.
+    - executes state's `enter(entity)` function.
+  - `_process(delta)`
+    - executes state's `update(entity,delta)` function.
