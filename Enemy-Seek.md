@@ -7,9 +7,22 @@ The ***Seek*** state should be active whenever the enemy entity hp is **greater 
 The state should listen to signals in order to transition to ***TakeDamage*** or ***Battle*** states, accordingly. It should also update the enemy entity's position.
 
 - **Variables**
-  - something
-- ** Custom Methods**
-  - something else
-- ** State's Standard Methods**
+  - `target_range` - get player's `radar`?
+  - `target_pos` - get `player_pos` node from *EnemyBrain*
+- **Custom Methods**
+  - `take_damage(dmg)` - called by "Enemy" entity, when it receives damage, instead of using a "internal signal"
+    - `exit()` 
+    - transitions to ***TakeDamage***
+  - `go_battle()`
+    - `exit()`
+    - transitions to ***Battle***
+- **State's Standard Methods**
   - `enter(entity)`
+    - connect `radar`'s "EnterBody" signal to `go_battle()` ?? **OR SHOULD I REFACTOR ALL THE STATE TRANSITIONS TO USE A STANDARD FUNCTION** ??? 
   - `update(entity,delta)`
+    - Use dotproduct to find a path to the player?
+    - check if that path is clear? use raycastings?
+    - if it's not, walk up or down?
+    - or just walk on the path without checking if it's clear, and just deal with collisions when they happen?
+  - `exit()` ?
+    - disconnect `radar`'s "EnterBody"
