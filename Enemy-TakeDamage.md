@@ -16,4 +16,9 @@ It will receive the amount of damage taken from the enemy attack, process that d
     - re-enters ***TakeDamage***
 - **State's Standard Methods**
   - `enter(entity, damage)`
-  - `update(entity, delta)`
+    - signal damage animation
+    - subtract damage from the current health and `set_` the new value
+    - if there is no connection yet:
+      - connect a take_damage signal from the player to the `combo_damage()` custom function
+  - `exit()`
+    - disconnect `take_damage` signal
