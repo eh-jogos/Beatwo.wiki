@@ -4,6 +4,8 @@ The Enemy *ActionMachine* will take care of the Enemy Behavior. It's behavior co
 
 While **seeking**, the enemy has to find and travel the closest course to go back to the player. When the player is in it's attack reach, the enemy goes into **battle** behavior. How the enemy will **battle** depends on it's aggressiveness (personality), and general conditions of the battle (If it's being targeted, if the player is low or high on health, if the player is taking a beating or not, if there are more enemies to tag team the player or if the enemy is alone, etc.. I'll have to think hard about how this will work and probably prototype a lot!)
 
+![BehaviorMachine Programming Diagram](https://github.com/vandalk/Beatwo/blob/master/ProgrammingDiagrams/Enemy_BehaviorMachine.png)
+
 ## Planning
 Since all this is really new to me, I want to start implementing it in parts.
 
